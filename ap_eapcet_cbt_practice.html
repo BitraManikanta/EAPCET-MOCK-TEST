@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP EAPCET CBT Practice</title>
+<style>
+:root{--blue:#1456a0;--blue2:#0874dc;--pale:#eaf2fc;--line:#c9d8eb;--ink:#182536;--green:#1c9b55;--orange:#f08b32;--purple:#8156cf}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink);font:15px Arial,sans-serif}
+header{background:linear-gradient(110deg,#123e78,#1767b4);color:white;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:20px;font-weight:700;letter-spacing:.3px}.mode{font-weight:400;opacity:.9;margin-left:12px}.timer{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.candidate{background:#dce9fa;padding:12px 22px;display:flex;gap:32px;flex-wrap:wrap;font-weight:600}.candidate span{font-weight:400;margin-left:6px}
+.wrap{max-width:1500px;margin:auto;padding:14px}.tabs{display:flex;gap:6px;border-bottom:3px solid var(--blue2);margin-bottom:14px}
+.tab{padding:12px 26px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:#e5edf8;font-weight:700;cursor:pointer}.tab.active{background:var(--blue2);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:500px}
+.panelhead{background:#e4eefb;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px}
+.question{padding:25px 22px;font-size:20px;line-height:1.55;min-height:300px}.options{display:grid;gap:14px;margin-top:22px}.option{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid transparent;border-radius:8px;cursor:pointer}.option:hover{background:#f3f7fd}.option input{margin-top:5px;accent-color:var(--blue2);transform:scale(1.2)}
+.palettehead{background:#174c89;color:white;padding:14px;font-weight:700;font-size:18px}.palette{padding:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.qbtn{border:1px solid #c5d1df;background:#f7f9fc;border-radius:7px;padding:10px 0;font-weight:700;cursor:pointer}.qbtn.current{outline:3px solid #4b8fe1}.qbtn.answered{background:var(--green);color:white;border-color:var(--green)}.qbtn.review{background:var(--purple);color:white;border-color:var(--purple)}.qbtn.both{background:#299b83;color:white}.legend{padding:0 16px 15px;display:grid;gap:8px;font-size:13px}.dot{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-2px}
+.palfoot{text-align:center;border-top:1px solid var(--line);padding:12px;font-weight:700}
+.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#eaf1fb;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit}.action{padding:12px 18px;border-radius:8px;border:1px solid #aebed2;background:white;font-weight:700;cursor:pointer}.primary{background:var(--blue2);color:white;border-color:var(--blue2)}.submit{background:#174c89;color:white;border-color:#174c89}.reviewbtn{color:#6540ae;border-color:#9c82d1}
+.notice{font-size:12px;color:#53657b;margin:12px 2px}.screen{max-width:440px;margin:9vh auto;background:white;padding:30px;border-radius:14px;box-shadow:0 8px 30px #18375a20}.screen h1{color:var(--blue);margin-top:0}.field{display:grid;gap:6px;margin:15px 0}.field input{padding:12px;border:1px solid var(--line);border-radius:7px;font-size:16px}.screen button{width:100%;margin-top:10px}.hidden{display:none!important}
+.result{max-width:900px;margin:35px auto;background:white;padding:28px;border:1px solid var(--line);border-radius:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#edf4fc;padding:18px;border-radius:9px;text-align:center}.stat b{display:block;font-size:25px;margin-top:7px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.panel{min-height:unset}.palette{grid-template-columns:repeat(8,1fr)}.question{min-height:260px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<section id="login" class="screen">
+<h1>AP EAPCET Mock Test</h1><p>Computer-Based Test · Practice Portal</p>
+<div class="field"><label>Candidate Login ID</label><input id="loginId" value="BITRA-VENKATESH" autocomplete="off"></div>
+<div class="field"><label>Date of Birth</label><input id="dob" type="text" value="13-01-2009" inputmode="numeric"></div>
+<button class="action primary" onclick="startExam()">Login &amp; Continue</button>
+<p class="notice">Demo practice login only. This is not an official examination portal.</p>
+</section>
+<section id="exam" class="hidden">
+<header><div><span class="brand">AP EAPCET MOCK TEST</span><span class="mode">Practice Mode</span></div><div class="timer" id="timer">03:00:00</div></header>
+<div class="candidate">
+<div>Candidate: <span id="candidateName">BITRA VENKATESH</span></div>
+<div>Date of Birth: <span id="candidateDob">13-01-2009</span></div>
+<div>Practice ID: <span>BITRA-VENKATESH</span></div>
+</div>
+<div class="wrap">
+<div class="tabs"><button class="tab active" id="tabMath" onclick="switchSubject('Mathematics')">Mathematics (80)</button><button class="tab" id="tabPhysics" onclick="switchSubject('Physics')">Physics (40)</button><button class="tab" id="tabChemistry" onclick="switchSubject('Chemistry')">Chemistry (40)</button></div>
+<div class="layout">
+<div class="panel"><div class="panelhead"><span id="qtitle">Question 1</span><button class="action reviewbtn" onclick="markReview()">☆ Mark for Review</button></div><div class="question"><div id="qtext"></div><div class="options" id="options"></div></div></div>
+<aside class="panel"><div class="palettehead">Question Palette</div><div class="palette" id="palette"></div><div class="legend"><div><i class="dot" style="background:#1c9b55"></i>Answered</div><div><i class="dot" style="background:#f08b32"></i>Not Answered</div><div><i class="dot" style="background:#8156cf"></i>Marked for Review</div><div><i class="dot" style="background:#d3dbe5"></i>Not Visited</div></div><div class="palfoot" id="progress">Question 1 of 160</div></aside>
+</div>
+<div class="actions"><div><button class="action reviewbtn" onclick="markReviewNext()">Mark for Review &amp; Next</button> <button class="action" onclick="clearResponse()">Clear Response</button></div><div><button class="action primary" onclick="nextQuestion()">Save &amp; Next →</button> <button class="action submit" onclick="confirmSubmit()">Submit Test</button></div></div>
+<p class="notice">Demo question bank: sample questions are included to test the interface. The official exam is 160 questions in 180 minutes; confirm the latest official notification for exam rules.</p>
+</div></section>
+<section id="result" class="result hidden"><h1>Examination Submitted</h1><p id="resultName"></p><div class="stats"><div class="stat">Attempted<b id="attempted">0</b></div><div class="stat">Unanswered<b id="unanswered">160</b></div><div class="stat">Correct<b id="correct">0</b></div><div class="stat">Score<b id="score">0 / 160</b></div></div><p id="reviewNote"></p><button class="action primary" onclick="location.reload()">Return to Login</button></section>
+<script>
+const subjects={Mathematics:80,Physics:40,Chemistry:40}, offsets={Mathematics:0,Physics:80,Chemistry:120};
+let current=0,answers=Array(160).fill(null),reviews=Array(160).fill(false),visited=Array(160).fill(false),seconds=10800,clock;
+const bank=[
+["Mathematics","If a + b = 7 and ab = 10, find a² + b².",["29","39","49","19"],0],
+["Mathematics","The derivative of x² with respect to x is:",["x","2x","x²","2"],1],
+["Mathematics","The value of sin 30° is:",["1","√3/2","1/2","0"],2],
+["Mathematics","The roots of x² − 5x + 6 = 0 are:",["1, 6","2, 3","−2, −3","0, 5"],1],
+["Mathematics","The slope of a line parallel to the x-axis is:",["1","−1","0","Undefined"],2],
+["Physics","The SI unit of force is:",["Joule","Newton","Watt","Pascal"],1],
+["Physics","The dimensional formula of velocity is:",["[LT⁻¹]","[LT⁻²]","[MLT⁻¹]","[L²T⁻¹]"],0],
+["Physics","Which law explains inertia?",["Newton's first law","Newton's second law","Newton's third law","Kepler's law"],0],
+["Physics","The SI unit of electric current is:",["Volt","Ohm","Ampere","Coulomb"],2],
+["Physics","The speed of light in vacuum is approximately:",["3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s","3×10⁵ m/s"],1],
+["Chemistry","The atomic number of oxygen is:",["6","7","8","16"],2],
+["Chemistry","The pH of a neutral solution at 25°C is:",["0","5","7","14"],2],
+["Chemistry","The chemical formula of water is:",["H₂O","H₂O₂","HO₂","OH"],0],
+["Chemistry","Which gas is commonly called laughing gas?",["NO₂","N₂O","NH₃","CO₂"],1],
+["Chemistry","Avogadro's number is approximately:",["6.022×10²³","3.14×10²³","9.8×10²³","1.6×10⁻¹⁹"],0]
+];
+function qData(i){if(i<15)return bank[i];let s=i<80?"Mathematics":i<120?"Physics":"Chemistry";let n=i-offsets[s]+1;let templates={
+Mathematics:["The value of 2⁴ is:",["8","12","16","24"],2],
+Physics:["Which quantity is a scalar?",["Displacement","Velocity","Speed","Force"],2],
+Chemistry:["The number of protons in a carbon atom is:",["4","6","8","12"],1]};
+let t=templates[s];return [s, t[0]+" (Practice question "+n+")",t[1],t[2]]}
+function startExam(){let id=document.getElementById('loginId').value.trim();let dob=document.getElementById('dob').value.trim();if(!id||!dob){alert('Enter your practice ID and date of birth.');return}document.getElementById('candidateName').textContent=id.replace(/[-_]/g,' ');document.getElementById('candidateDob').textContent=dob;document.getElementById('login').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');visited[0]=true;render();clock=setInterval(()=>{seconds--;let h=String(Math.floor(seconds/3600)).padStart(2,'0'),m=String(Math.floor(seconds%3600/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');document.getElementById('timer').textContent=`${h}:${m}:${s}`;if(seconds<=0){clearInterval(clock);submitExam()}},1000)}
+function switchSubject(s){current=offsets[s];render()}
+function render(){let [s,q,opts]=qData(current);document.getElementById('qtitle').textContent=`${s} · Question ${current-offsets[s]+1}`;document.getElementById('qtext').textContent=q;document.getElementById('options').innerHTML=opts.map((o,j)=>`<label class="option"><input type="radio" name="answer" ${answers[current]===j?'checked':''} onchange="choose(${j})"><span><b>${'ABCD'[j]}.</b> &nbsp;${o}</span></label>`).join('');['Mathematics','Physics','Chemistry'].forEach(x=>document.getElementById('tab'+(x==='Mathematics'?'Math':x)).classList.toggle('active',s===x));document.getElementById('progress').textContent=`Question ${current+1} of 160`;visited[current]=true;renderPalette()}
+function choose(j){answers[current]=j;renderPalette()}
+function renderPalette(){document.getElementById('palette').innerHTML=Array.from({length:160},(_,i)=>`<button class="qbtn ${i===current?'current ':''}${answers[i]!==null?(reviews[i]?'both':'answered'):(reviews[i]?'review':(visited[i]?'':'')} " onclick="go(${i})">${i+1}</button>`).join('')}
+function go(i){current=i;visited[i]=true;render()}
+function nextQuestion(){if(current<159)go(current+1);else alert('You are at the last question. You can submit the test.')}
+function markReview(){reviews[current]=true;renderPalette()}
+function markReviewNext(){reviews[current]=true;nextQuestion()}
+function clearResponse(){answers[current]=null;render()}
+function confirmSubmit(){if(confirm('Are you sure you want to submit the examination?'))submitExam()}
+function submitExam(){clearInterval(clock);let attempted=answers.filter(x=>x!==null).length;document.getElementById('exam').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('resultName').textContent='Candidate: '+document.getElementById('candidateName').textContent;document.getElementById('attempted').textContent=attempted;document.getElementById('unanswered').textContent=160-attempted;document.getElementById('correct').textContent='—';document.getElementById('score').textContent='Practice score unavailable';document.getElementById('reviewNote').textContent='This starter version demonstrates the CBT interface. A complete verified answer key and full original question bank can be added in the next version.'}
+</script></body></html>
